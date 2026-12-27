@@ -168,7 +168,7 @@ try {
     Write-Host "      Extracted to temporary folder." -ForegroundColor Green
     Write-Host ""
 
-    # Execute benchmark
+    # Execute benchmark (reset ErrorActionPreference so non-terminating probe errors never abort)
     Write-Host "[3/3] Starting offline GPU benchmark..." -ForegroundColor Yellow
     Write-Host ""
     $runParams = @{ Preset = $Preset }
@@ -176,8 +176,18 @@ try {
     if ($SkipDiag)   { $runParams["SkipDiag"]   = $true }
     if ($VulkanOnly) { $runParams["VulkanOnly"] = $true }
 
-    & $runnerPath @runParams
-    $benchRc = $LASTEXITCODE
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        & $runnerPath @runParams
+        $benchRc = $LASTEXITCODE
+    } catch {
+        Write-Host ""
+        Write-Host ("[ERROR] Benchmark runner exception at {0}:{1}: {2}" -f $_.InvocationInfo.ScriptName, $_.InvocationInfo.ScriptLineNumber, $_.Exception.Message) -ForegroundColor Red
+        $benchRc = 1
+    } finally {
+        $ErrorActionPreference = $prevEap
+    }
 
     # Copy report back to caller directory
     $srcReport = Join-Path (Split-Path -Parent $runnerPath) "rtx_benchmark_report.txt"
