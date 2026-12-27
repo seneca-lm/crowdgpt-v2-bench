@@ -21,7 +21,7 @@ param(
     [switch]$VulkanOnly,
     [string]$Preset = "v17",
     [string]$Repo = $(if ($env:CG_BENCH_REPO) { $env:CG_BENCH_REPO } else { "seneca-lm/crowdgpt-v2-bench" }),
-    [string]$Tag = $(if ($env:CG_BENCH_TAG) { $env:CG_BENCH_TAG } else { "rtx-bench-v2" }),
+    [string]$Tag = $(if ($env:CG_BENCH_TAG) { $env:CG_BENCH_TAG } else { "rtx-bench-v3" }),
     [string]$ZipUrl = $env:CG_BENCH_ZIP_URL,
     [string]$Token = $(if ($env:GITHUB_TOKEN) { $env:GITHUB_TOKEN } elseif ($env:GH_TOKEN) { $env:GH_TOKEN } else { "" }),
     [string]$OutputDir = "",

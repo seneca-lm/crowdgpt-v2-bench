@@ -8,14 +8,14 @@
 #
 # Environment overrides:
 #   CG_BENCH_REPO     GitHub repository (default: seneca-lm/crowdgpt-v2-bench)
-#   CG_BENCH_TAG      GitHub release tag (default: rtx-bench-v2)
+#   CG_BENCH_TAG      GitHub release tag (default: rtx-bench-v3)
 #   CG_BENCH_ZIP_URL  Direct URL to crowdgpt-v2-rtx-benchmark-linux.zip
 #   GITHUB_TOKEN      GitHub PAT for private release downloads (or GH_TOKEN)
 
 set -euo pipefail
 
 REPO="${CG_BENCH_REPO:-seneca-lm/crowdgpt-v2-bench}"
-TAG="${CG_BENCH_TAG:-rtx-bench-v2}"
+TAG="${CG_BENCH_TAG:-rtx-bench-v3}"
 ZIP_URL="${CG_BENCH_ZIP_URL:-}"
 TOKEN="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
 ASSET_NAME="crowdgpt-v2-rtx-benchmark-linux.zip"
@@ -59,7 +59,7 @@ Options:
   --vulkan-only      Skip CUDA and benchmark Vulkan only
   --preset v17|tiny  Model preset (default: v17)
   --repo OWNER/REPO  Override GitHub repo (default: seneca-lm/crowdgpt-v2-bench)
-  --tag TAG          Override GitHub release tag (default: rtx-bench-v2)
+  --tag TAG          Override GitHub release tag (default: rtx-bench-v3)
   --zip-url URL      Download ZIP directly from a custom URL
   --keep             Keep temporary extracted files after exit
   -h, --help         Show this help text
